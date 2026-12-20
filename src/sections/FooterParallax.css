@@ -9,17 +9,25 @@
 .footer-b__inner {
   /* zelfde ruimte bovenaan als de huidige footer (A) */
   padding-top: var(--space-8);
-  will-change: transform;
 }
 /* donkere laag die wegtrekt terwijl de footer binnenkomt (enkel opacity) */
 .footer-b__shade {
-  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
-  will-change: opacity;
   position: absolute;
   inset: 0;
   background: var(--ref-blue-900);
   opacity: 0;
   pointer-events: none;
+}
+
+/* enkel waar de parallax draait (desktop met muis): eigen lagen, zodat de browser verschuift in plaats van
+   opnieuw te tekenen. Op gsm zou zo'n laag over de hele footer veel grafisch geheugen vragen, voor niets. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .footer-b__inner {
+    will-change: transform;
+  }
+  .footer-b__shade {
+    will-change: opacity;
+  }
 }
 
 .footer-b__cols {

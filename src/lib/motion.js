@@ -5,6 +5,9 @@ import { CustomEase } from 'gsap/CustomEase';
 import { tokenBezier, tokenSeconds } from './tokens.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+/* Op gsm verschijnt en verdwijnt de adresbalk tijdens het scrollen, waardoor het scherm even van hoogte verandert.
+   Zonder deze instelling rekent ScrollTrigger dan alles opnieuw uit en springt de pagina (vooral onderaan). */
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export const EASE = 'mitsu';
 
