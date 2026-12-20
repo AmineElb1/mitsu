@@ -86,11 +86,15 @@ export default function ContactSteps() {
     setValues(v => ({ ...v, [key]: value }));
   };
 
-  // nieuwe vraag: kort omhoog infaden; focus op het veld, of bij een keuze op de vraag zelf
+  // nieuwe vraag: kort omhoog infaden; focus op het veld, of bij een keuze op de vraag zelf.
+  // Op een aanraakscherm altijd op de vraag: focus op een veld opent daar meteen het toetsenbord,
+  // terwijl de bezoeker eerst de vraag wil lezen. Tikken op het veld opent het toetsenbord wel.
   useLayoutEffect(() => {
     if (!moved.current || !stage.current) return;
     const el = stage.current;
-    (el.querySelector('input:not([type="radio"]), textarea') || el.querySelector('h2'))?.focus({ preventScroll: true });
+    const touch = matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const field = touch ? null : el.querySelector('input:not([type="radio"]), textarea');
+    (field || el.querySelector('h2'))?.focus({ preventScroll: true });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: duration.base, ease: 'mitsu', clearProps: 'transform,opacity' });
   }, [step, sent]);

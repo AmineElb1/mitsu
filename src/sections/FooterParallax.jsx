@@ -8,6 +8,7 @@ import './FooterParallax.css';
 /**
  * Footer: de inhoud ligt "onder" de pagina en schuift trager omhoog dan je scrolt,
  * terwijl een donkere laag erover wegtrekt. Alleen transform en opacity, gekoppeld aan de scroll.
+ * Enkel op desktop met muis; op gsm en tablet een gewone, stilstaande footer.
  * Onderaan het woordmerk over de volle breedte.
  */
 export default function FooterParallax() {
@@ -16,6 +17,10 @@ export default function FooterParallax() {
 
   useMotion(root, ({ full }) => {
     if (!full) return undefined;
+    /* enkel met een muis: daar stuurt Lenis het scrollen en de footer in hetzelfde beeld aan.
+       Op een aanraakscherm scrollt de browser zelf en kwam de verschuiving telkens een beeld te laat:
+       de inhoud schokte en de footer voelde vast. Daar staat de footer gewoon stil. */
+    if (!window.matchMedia('(min-width: 900px) and (hover: hover) and (pointer: fine)').matches) return undefined;
     const q = gsap.utils.selector(root);
     const scroll = { trigger: root.current, start: 'top bottom', end: 'bottom bottom', scrub: true };
     gsap.fromTo(q('.footer-b__inner'), { yPercent: -35 }, { yPercent: 0, ease: 'none', scrollTrigger: scroll });
