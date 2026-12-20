@@ -68,7 +68,8 @@ export default function SmoothScroll({ children }) {
       const link = event.target.closest?.('a[href^="#"]');
       if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey) return;
       const hash = link.getAttribute('href');
-      if (hash.length < 2) return;
+      // alleen echte ankers (#werk), geen adressen met een schuine streep
+      if (hash.length < 2 || hash.includes('/')) return;
       const target = document.querySelector(hash);
       if (!target) return;
       event.preventDefault();

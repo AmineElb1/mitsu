@@ -1,0 +1,141 @@
+/* het vlak zelf blijft staan; alleen de inhoud erin schuift, daardoor lijkt ze onder de pagina te liggen */
+.footer-b {
+  position: relative;
+  overflow: clip;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-top: var(--line-width) solid var(--color-line);
+}
+.footer-b__inner {
+  /* zelfde ruimte bovenaan als de huidige footer (A) */
+  padding-top: var(--space-8);
+  will-change: transform;
+}
+/* donkere laag die wegtrekt terwijl de footer binnenkomt (enkel opacity) */
+.footer-b__shade {
+  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
+  will-change: opacity;
+  position: absolute;
+  inset: 0;
+  background: var(--ref-blue-900);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.footer-b__cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-5) var(--space-6);
+}
+/* gsm: links en socials naast elkaar, contact eronder over de volle breedte */
+.footer-b__cols > :last-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 700px) {
+  .footer-b__cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .footer-b__cols > :last-child {
+    grid-column: auto;
+  }
+}
+/* zelfde koppen als de huidige footer (A) */
+.footer-b__title {
+  font-family: var(--font-ui);
+  font-size: var(--text-l);
+  font-weight: var(--weight-ui-strong);
+}
+.footer-b__list {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+.footer-b__link {
+  position: relative;
+  display: inline-block;
+  font-size: var(--text-l);
+  line-height: 1.3;
+  color: var(--color-text);
+  text-decoration: none;
+}
+/* onderlijn die van links uitstrijkt; ::before, want ::after is het tikvlak uit base.css */
+.footer-b__link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.05em;
+  height: var(--line-width);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-base) var(--ease);
+}
+.footer-b__link:focus-visible::before {
+  transform: scaleX(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-b__link:hover::before {
+    transform: scaleX(1);
+  }
+}
+.footer-b__small {
+  font-size: var(--text-s);
+  color: var(--color-on-ink-muted);
+}
+a.footer-b__small {
+  font-size: var(--text-s);
+}
+.footer-b__theme {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.footer-b__end {
+  margin-top: var(--space-7);
+}
+.footer-b__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+/* het woord vult de breedte; enkel op lage schermen kleiner, zodat de hele footer in beeld blijft
+   (de rest van de footer is ongeveer 24rem hoog, de letters ongeveer 0.8 van de lettergrootte) */
+.footer-b__word {
+  margin-top: var(--space-3);
+  text-align: center;
+  font-size: min(calc((min(100vw, var(--container-max)) - 2 * var(--gutter)) * 0.535), calc((100svh - 24rem - var(--space-8) + var(--space-6)) * 1.2));
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.footer-b__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: var(--line-width) solid var(--color-line);
+}
+
+/* gsm: rustiger. Kleinere links (koppen blijven op text-l), en de regel met slogan en kanji valt weg (die herhaalt de hero) */
+@media (max-width: 699px) {
+  .footer-b__link {
+    font-size: var(--text-m);
+    line-height: 1.6;
+  }
+  .footer-b__list {
+    gap: 0;
+    margin-top: var(--space-2);
+  }
+  .footer-b__meta {
+    display: none;
+  }
+  .footer-b__end {
+    margin-top: var(--space-6);
+  }
+}

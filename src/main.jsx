@@ -10,7 +10,7 @@ import '@fontsource/inter-tight/600.css';
 import '@fontsource/inter-tight/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/shippori-mincho/400.css';
+import './styles/fonts.css';
 
 import './styles/tokens.css';
 import './styles/base.css';

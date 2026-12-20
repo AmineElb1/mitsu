@@ -31,6 +31,8 @@
   opacity: 0.35;
 }
 .idea__ghost {
+  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
+  will-change: transform;
   position: absolute;
   left: var(--gutter);
   bottom: 0;
@@ -81,10 +83,13 @@
   transform-origin: 50% 0;
   position: relative;
   overflow: hidden;
+  /* krimpt bij elk scrollbeeld: als eigen laag hoeft de grote schaduw niet telkens opnieuw getekend te worden */
+  will-change: transform;
 }
 /* schaduw die het onderliggende paneel donkerder maakt zodra het volgende erover schuift */
 .idea__shade {
   position: absolute;
+  will-change: opacity;
   inset: 0;
   background: var(--panel-dim, var(--ref-black));
   opacity: 0;

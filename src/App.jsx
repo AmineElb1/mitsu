@@ -9,8 +9,9 @@ import Idea from './sections/Idea.jsx';
 import Work from './sections/Work.jsx';
 import Services from './sections/Services.jsx';
 import Clients from './sections/Clients.jsx';
-import Contact from './sections/Contact.jsx';
-import Footer from './sections/Footer.jsx';
+import Contact from './sections/ContactSteps.jsx';
+import Footer from './sections/FooterParallax.jsx';
+import ProjectsPage from './sections/ProjectsPage.jsx';
 
 export default function App() {
   /* Na het laden van lettertypen en beelden de scroll-posities opnieuw meten */
@@ -38,6 +39,7 @@ export default function App() {
           <Contact />
         </main>
         <Footer />
+        <ProjectsPage />
       </SmoothScroll>
     </ThemeProvider>
   );

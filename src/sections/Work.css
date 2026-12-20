@@ -22,128 +22,141 @@
   color: var(--color-text-muted);
 }
 
-.work-item {
-  position: relative;
-  margin-top: var(--space-8);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
+/* --- A: één kaart naar de projectenpagina, kantelt mee met de muis --- */
+.work-tilt {
+  margin-top: var(--space-7);
+  perspective: 1200px;
 }
-
-
-.work-item__media {
-  border-radius: var(--radius-l);
-}
-.work-item__media .photo {
-  border-radius: var(--radius-l);
-}
-.work-item__media .photo__img {
-  transition: transform var(--motion-slow) var(--ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .work-item__media:hover .photo__img {
-    transform: scale(1.04);
-  }
-}
-
-.work-item__copy {
-  display: grid;
-  gap: var(--space-4);
-  align-content: center;
-}
-.work-item__title {
-  font-size: var(--text-h2);
-  line-height: var(--leading-tight);
-}
-.work-item__text {
-  color: var(--color-text-muted);
-  max-width: 30em;
-}
-/* projectfiche: label links, waarde rechts, dunne lijnen tussen de rijen */
-.work-item__facts {
-  display: grid;
-  margin: var(--space-2) 0;
-  border-top: var(--line-width) solid var(--color-line);
-}
-.work-item__facts > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: var(--space-4);
-  padding-block: var(--space-3);
-  border-bottom: var(--line-width) solid var(--color-line);
-}
-.work-item__facts dt {
-  color: var(--color-text-muted);
-}
-.work-item__facts dd {
-  margin: 0;
-}
-.work-item__status {
-  color: var(--color-accent-text);
-}
-.work-item__copy .button {
-  justify-self: start;
-  margin-top: var(--space-2);
-}
-
-@media (min-width: 900px) {
-  .work-item {
-    grid-template-columns: 7fr 5fr;
-    align-items: center;
-    gap: var(--space-8);
-  }
-}
-
-/* --- eerder werk van de makers: compact, drie naast elkaar op desktop --- */
-.work__earlier {
-  display: grid;
-  gap: var(--space-5);
-  margin-top: calc(var(--space-section) * 0.9);
-}
-.work__earlier-title {
-  color: var(--color-text-muted);
-}
-.work__earlier-grid {
+.work-tilt__card {
   display: grid;
   gap: var(--space-6);
-}
-.work-mini {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
-}
-.work-mini__media,
-.work-mini__media .photo {
+  /* geen kader: de beelden en de knop staan los op het vlak */
   border-radius: var(--radius-m);
+  color: inherit;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  transition: transform 200ms linear;
 }
-.work-mini__media .photo__img {
-  transition: transform var(--motion-slow) var(--ease);
+/* beelden in een waaier, elk een beetje gedraaid */
+.work-tilt__stack {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 6;
+  transform-style: preserve-3d;
 }
-@media (hover: hover) and (pointer: fine) {
-  .work-mini__media:hover .photo__img {
-    transform: scale(1.04);
-  }
+.work-tilt__shot {
+  --x: calc(var(--i) * 17%);
+  --r: calc((var(--i) - 1.5) * 2.5deg);
+  position: absolute;
+  left: calc(4% + var(--x));
+  top: calc(6% + (var(--i) - 1.5) * (var(--i) - 1.5) * 3%);
+  width: 41%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-s);
+  background: var(--color-bg-sunken);
+  box-shadow:
+    0 0 0 var(--line-width) var(--color-line),
+    0 18px 40px -24px rgb(0 0 0 / 0.45);
+  transform: rotate(var(--r));
+  transition: transform 500ms var(--ease);
 }
-.work-mini__kind {
-  margin-top: var(--space-2);
-  color: var(--color-text-muted);
+.work-tilt__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
-.work-mini__title {
+.work-tilt__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  transition: transform 500ms var(--ease);
+}
+.work-tilt__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
   font-size: var(--text-h3);
-  line-height: var(--leading-tight);
+  line-height: 1.1;
 }
-.work-mini__text {
-  color: var(--color-text-muted);
-  font-size: var(--text-s);
+.work-tilt__cta svg {
+  width: 0.8em;
+  height: 0.8em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--motion-base) var(--ease);
 }
-
+/* met de muis erop: de lagen komen op verschillende diepte naar voren */
+.work-tilt__card.is-lifted .work-tilt__shot {
+  transform: translateZ(calc(30px + var(--i) * 18px)) rotate(var(--r));
+}
+.work-tilt__card.is-lifted .work-tilt__foot {
+  transform: translateZ(40px);
+}
+.work-tilt__card.is-lifted .work-tilt__cta svg {
+  transform: translateX(4px);
+}
+.work-tilt__card:active {
+  transform: scale(0.99);
+}
+/* desktop: titel, beelden en knop passen samen in één scherm; de waaier krimpt mee met de schermhoogte */
 @media (min-width: 900px) {
-  .work__earlier-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .work--tilt {
+    /* iets lager dan een volledig scherm: compacter, en de volgende sectie piept al net binnen */
+    height: 88svh;
+    min-height: 34rem;
+    max-height: 60rem;
+    padding-block: clamp(5rem, 10svh, 7rem) clamp(1.5rem, 5svh, 3rem);
+  }
+  .work--tilt .container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .work--tilt .work__title {
+    margin-top: var(--space-4);
+    font-size: var(--text-h2);
+  }
+  .work--tilt .work__note {
+    margin-top: var(--space-3);
+  }
+  .work--tilt .work-tilt {
+    flex: 1;
+    min-height: 0;
+    margin-top: var(--space-5);
+    container-type: size;
+  }
+  .work--tilt .work-tilt__card {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--space-4);
+  }
+  .work--tilt .work-tilt__stack {
+    align-self: center;
+    justify-self: center;
+    /* breedte volgt uit de hoogte die overblijft (min. knopregel ±5rem) */
+    width: min(100%, 60rem, calc((100cqh - 5rem) * 16 / 6));
+  }
+}
+@media (max-width: 899px) {
+  .work-tilt__stack {
+    aspect-ratio: 16 / 8;
+  }
+  .work-tilt__shot {
+    width: 50%;
+    --x: calc(var(--i) * 14%);
+    left: calc(2% + var(--x));
   }
 }
 
-/* op gsm: minder lege ruimte onder het project */
+/* op gsm: minder lege ruimte onderaan */
 @media (max-width: 899px) {
   .work {
     padding-bottom: var(--space-7);

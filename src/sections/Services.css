@@ -13,6 +13,8 @@
   mask-image: linear-gradient(to bottom, var(--ref-black) 70%, transparent);
 }
 .services__glow {
+  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
+  will-change: transform;
   position: absolute;
   left: -25%;
   bottom: -15%;

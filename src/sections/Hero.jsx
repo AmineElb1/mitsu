@@ -92,9 +92,6 @@ export default function Hero() {
         </h1>
 
         <div className="hero__foot">
-          <p className="hero__lead" data-hero-fade>
-            {hero.lead}
-          </p>
           <div className="hero__cta" data-hero-fade>
             <Button variant="primary" href={cta.primary.href} sheen>
               {cta.primary.label}

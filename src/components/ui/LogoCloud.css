@@ -1,0 +1,42 @@
+.logo-cloud {
+  position: relative;
+  overflow: hidden;
+  /* randen lopen zacht uit, zodat logo's niet hard afgesneden worden */
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--ref-black) 15%, var(--ref-black) 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--ref-black) 15%, var(--ref-black) 85%, transparent);
+}
+.logo-cloud__track {
+  display: flex;
+  width: max-content;
+  /* eigen laag: de rij schuift zonder de rest van de pagina opnieuw te tekenen */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.logo-cloud__set {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--logo-gap, var(--space-8));
+  padding-right: var(--logo-gap, var(--space-8));
+}
+.logo-cloud__item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* minder beweging: een stilstaande rij die je zelf kunt swipen, zonder kopieën */
+@media (prefers-reduced-motion: reduce) {
+  .logo-cloud {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .logo-cloud__track {
+    will-change: auto;
+  }
+  .logo-cloud__set[aria-hidden='true'],
+  .logo-cloud__item[aria-hidden='true'] {
+    display: none;
+  }
+}

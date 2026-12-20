@@ -39,9 +39,13 @@
   z-index: var(--z-raised);
 }
 
-.loop__list {
-  gap: var(--space-8);
-  padding-right: var(--space-8);
+.clients__loop {
+  --logo-gap: var(--space-8);
+}
+@media (max-width: 899px) {
+  .clients__loop {
+    --logo-gap: var(--space-7);
+  }
 }
 
 .client {
@@ -66,12 +70,21 @@
   height: auto;
   width: clamp(9rem, 15vw, 14rem);
 }
-/* licht thema: een zachte schaduw geeft lichte logo's (Little Sun) een rand tegen het lichtblauw */
+.client--wordmark {
+  height: auto;
+  width: clamp(11rem, 19vw, 18rem);
+}
+/* licht thema: een zachte schaduw geeft lichte logo's een rand tegen het lichtblauw */
 :root:not([data-theme='dark']) .client {
   filter: drop-shadow(0 1px 3px color-mix(in srgb, var(--ref-blue-900) 18%, transparent));
 }
 .client.is-inverted {
   filter: brightness(0);
+}
+/* logo's met twee versies: alleen die van het actieve thema tonen */
+[data-theme='dark'] .client--light,
+:root:not([data-theme='dark']) .client--dark {
+  display: none;
 }
 
 /* op gsm: minder lege ruimte boven de titel en onder de logo-rij */

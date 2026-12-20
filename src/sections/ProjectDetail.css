@@ -1,0 +1,324 @@
+/* de site eronder staat stil zolang een projectpagina open is */
+html.has-project {
+  overflow: hidden;
+}
+
+/* --- vlak met de naam van de volgende pagina: schuift van onder over het scherm en boven weer weg --- */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-wipe);
+  display: grid;
+  place-items: center;
+  background: var(--ref-blue-900);
+  /* verborgen tot GSAP het vlak laat binnenschuiven; de positie zet GSAP zelf (een CSS-transform telt anders mee) */
+  visibility: hidden;
+  will-change: transform;
+}
+.wipe__label {
+  /* groot in de displayletter van de site (zoals "Bekijk alle projecten"), gecentreerd */
+  padding-inline: var(--gutter);
+  font-size: var(--text-h1);
+  text-align: center;
+  color: var(--ref-blue-300);
+}
+
+/* --- projectpagina --- */
+.project {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  /* kolom waarin niets krimpt: een raster perste de beeldenrij (die zelf scrollt) samen op gsm */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-block: var(--space-5) var(--space-7);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* doorzichtig: het overzicht eronder geeft de achtergrond, zo kan een kaart naadloos uitgroeien */
+  background: transparent;
+  color: var(--color-text);
+}
+.project > * {
+  flex-shrink: 0;
+}
+/* de pagina krijgt focus bij het openen (voor schermlezers); geen rand rond het hele scherm */
+.project:focus {
+  outline: none;
+}
+
+.project__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.project__back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.project__back svg,
+.project__arrows svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project__back svg {
+  transition: transform var(--motion-fast) var(--ease);
+}
+/* link naar de live site, rechts in de balk */
+.project__live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--color-accent-text);
+  text-decoration: none;
+}
+.project__live svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--motion-fast) var(--ease);
+}
+/* smalle gsm: de projectnaam staat al onder de beelden, de balk houdt plaats voor de live link */
+@media (max-width: 599px) {
+  .project__crumb {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .project__live:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+.project__visit {
+  margin-top: var(--space-5);
+  /* het verfvlak begint iets binnen de knop; zo lijnt de verf op met de tekst erboven */
+  margin-left: -5px;
+}
+.project__visit .button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.project__visit .button__icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project__crumb {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project__back:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+/* beelden naast elkaar: vaste hoogte, breedte volgt uit het beeld (desktop breed, gsm smal) */
+.project__track {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: var(--gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.project__track::-webkit-scrollbar {
+  display: none;
+}
+.project__track.is-dragging {
+  cursor: grabbing;
+}
+.project__track.is-dragging,
+.project__track.is-gliding {
+  scroll-snap-type: none;
+}
+.project__shot {
+  flex: none;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--color-bg-sunken);
+  scroll-snap-align: start;
+  box-shadow: 0 0 0 var(--line-width) var(--color-line);
+}
+.project__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+/* gsm-scherm: eerst de beelden op schermbreedte, de telefoonweergave iets smaller */
+.project__shot--desktop {
+  width: 86vw;
+  aspect-ratio: 1920 / 1200;
+}
+.project__shot--gsm {
+  width: 44vw;
+  aspect-ratio: 780 / 1688;
+}
+
+.project__info {
+  display: grid;
+  gap: var(--space-5);
+}
+.project__title {
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+}
+.project__text {
+  margin-top: var(--space-3);
+  max-width: 32em;
+  color: var(--color-text-muted);
+}
+/* zelfde projectfiche als vroeger: label links, waarde rechts, dunne lijnen */
+.project__facts {
+  display: grid;
+  margin: 0;
+  border-top: var(--line-width) solid var(--color-line);
+}
+.project__facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--line-width) solid var(--color-line);
+}
+.project__facts dt {
+  color: var(--color-text-muted);
+}
+.project__facts dd {
+  margin: 0;
+}
+.project__status {
+  color: var(--color-accent-text);
+}
+
+.project__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+.project__count {
+  font-variant-numeric: tabular-nums;
+}
+.project__arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+.project__arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: var(--line-width) solid var(--color-line);
+  border-radius: var(--radius-s);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    opacity var(--motion-fast) var(--ease),
+    transform var(--motion-fast) var(--ease);
+}
+.project__arrows button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.project__arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+  .project__arrows button:hover:not(:disabled) {
+    border-color: currentColor;
+  }
+}
+/* gsm: teller links en pijltjes rechts op één lijn onder de beelden */
+@media (max-width: 899px) {
+  .project {
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-7);
+  }
+  /* het staande gsm-beeld krijgt dezelfde hoogte als de brede beelden: anders bepaalt het de hoogte
+     van de rij en staat er boven en onder de brede beelden een grote lege band */
+  .project__shot--gsm {
+    width: auto;
+    height: calc(86vw * 1200 / 1920);
+  }
+  .project__info {
+    gap: var(--space-6);
+  }
+  .project__title {
+    font-size: var(--text-h2);
+    line-height: 1;
+  }
+  .project__text {
+    font-size: var(--text-l);
+    line-height: 1.5;
+  }
+  .project__facts dd {
+    font-size: var(--text-l);
+  }
+  .project__nav {
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: var(--space-5);
+  }
+}
+
+@media (min-width: 900px) {
+  .project {
+    /* meer lucht onderaan, de beelden zijn daarvoor iets kleiner */
+    padding-block: var(--space-5) var(--space-8);
+  }
+  /* de beelden vullen de ruimte tussen de balk en de uitleg */
+  .project__track {
+    flex: 1 0 auto;
+  }
+  .project__shot--desktop,
+  .project__shot--gsm {
+    width: auto;
+    height: min(50svh, 34vw);
+  }
+  .project__info {
+    grid-template-columns: 5fr 4fr 3fr;
+    align-items: end;
+    gap: var(--space-7);
+  }
+  .project__nav {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+}

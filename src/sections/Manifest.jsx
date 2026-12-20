@@ -31,16 +31,20 @@ export default function Manifest() {
 
         <div className="manifest__grid">
           <SplitText as="h2" id="manifest-title" className="manifest__title display" splitType="words">
-            <span className="slash">/ </span>
-            {manifest.title.strong} <em>{manifest.title.em}</em> {manifest.title.strongAfter}{' '}
+            {manifest.title.strong}
+            {/* nadrukwoord en vervolg zijn optioneel: de kop kan ook zonder cursief woord */}
+            {manifest.title.em && <> <em>{manifest.title.em}</em></>}
+            {manifest.title.strongAfter && ` ${manifest.title.strongAfter}`}{' '}
             <span className="manifest__ghost">{manifest.ghost}</span>
           </SplitText>
 
           <div className="manifest__copy" data-manifest-copy>
             <p className="manifest__intro">{manifest.intro}</p>
-            <p className="manifest__highlight">
-              <span className="mark">{manifest.highlight}</span>
-            </p>
+            {manifest.highlight && (
+              <p className="manifest__highlight">
+                <span className="mark">{manifest.highlight}</span>
+              </p>
+            )}
             {manifest.body && <p className="manifest__body">{manifest.body}</p>}
           </div>
         </div>
