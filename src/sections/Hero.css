@@ -26,6 +26,8 @@
   inset: 0;
 }
 .hero__sky {
+  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
+  will-change: transform;
   inset: -4% 0 0;
   z-index: -3;
 }
@@ -83,6 +85,8 @@
   pointer-events: none;
 }
 .hero__word {
+  /* beweegt bij elk scrollbeeld: eigen laag, zodat de browser verschuift in plaats van opnieuw te tekenen */
+  will-change: transform;
   display: block;
   font-size: var(--text-mega);
   font-weight: var(--weight-display);
@@ -131,6 +135,8 @@
 }
 .hero__person .figure {
   position: relative;
+  /* ademt continu: de wazige figuur één keer tekenen en dan enkel verschuiven */
+  will-change: transform;
   height: var(--figure-h);
   opacity: 0.82;
   filter: blur(var(--blur-reveal));
@@ -145,13 +151,6 @@
   display: grid;
   gap: var(--space-5);
   align-items: end;
-}
-.hero__lead {
-  max-width: 22rem;
-  font-size: var(--text-m);
-  line-height: 1.5;
-  /* wit: het vroegere gedimde wit haalde op desktop maar 3,8:1 op de lucht */
-  color: var(--color-text);
 }
 .hero__cta {
   display: flex;
@@ -172,6 +171,8 @@
     gap: var(--space-6);
   }
   .hero__cta {
+    /* de linkerkolom blijft leeg, zodat de knoppen in het midden blijven */
+    grid-column: 2;
     justify-content: center;
     align-self: end;
   }
@@ -204,9 +205,6 @@
   }
   .hero__veil {
     background: none;
-  }
-  .hero__lead {
-    color: var(--ref-white);
   }
   .hero__people {
     bottom: 47%;

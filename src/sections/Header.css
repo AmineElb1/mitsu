@@ -51,38 +51,6 @@
   border-radius: var(--radius-pill);
 }
 
-.header__nav {
-  display: none;
-}
-.header__nav ul {
-  display: flex;
-  gap: var(--space-6);
-}
-.header__link {
-  position: relative;
-  display: inline-block;
-  text-decoration: none;
-  padding-block: var(--space-2);
-}
-/* penseelstreep die bij hover van links wordt uitgestreken (alleen transform) */
-.header__under {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 0.45em;
-  overflow: visible;
-  fill: var(--color-accent-text);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--motion-base) var(--ease);
-}
-.header__link:hover .header__under,
-.header__link:focus-visible .header__under {
-  transform: scaleX(1);
-}
-
 .header__actions {
   display: flex;
   align-items: center;
@@ -112,7 +80,7 @@
   color: var(--color-text);
   cursor: pointer;
 }
-/* mobiel menu: schuift over het hele scherm in, met een bolle linkerrand die zich rechttrekt */
+/* menu: zakt van boven over het hele scherm, met een bolle onderrand die zich rechttrekt */
 .menu {
   position: fixed;
   inset: 0;
@@ -128,20 +96,22 @@
   flex-direction: column;
   gap: var(--space-7);
   height: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
   padding: calc(var(--header-height) + var(--space-8)) var(--gutter) var(--space-6);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 .menu__curve {
   position: absolute;
-  top: 0;
-  left: -99px; /* 1px overlap tegen een haarlijn tussen rand en vlak */
-  width: 100px;
-  height: 100%;
+  left: 0;
+  top: calc(100% - 1px); /* 1px overlap tegen een haarlijn tussen rand en vlak */
+  width: 100%;
+  height: 100px;
   fill: var(--color-bg);
-  transform-origin: 100% 50%;
+  transform-origin: 50% 0;
 }
-/* links en knop samen in het midden; de voet zakt naar onder */
+/* links in het midden; de voet zakt naar onder */
 .menu__nav {
   margin-top: auto;
 }
@@ -156,6 +126,13 @@
   padding-block: var(--space-1);
   font-size: calc(var(--text-h2) * 0.85);
   text-decoration: none;
+  transition: opacity var(--motion-base) var(--ease);
+}
+/* bij hover worden de andere links vager */
+@media (hover: hover) and (pointer: fine) {
+  .menu__nav ul:hover .menu__link:not(:hover) {
+    opacity: 0.35;
+  }
 }
 .menu__num {
   color: var(--color-accent-text);
@@ -192,13 +169,49 @@
 }
 
 @media (min-width: 900px) {
-  .header__nav {
-    display: block;
-  }
   .header__cta {
     display: inline-flex;
   }
-  .header__burger {
-    display: none;
+
+  /* desktop: de vier links in het midden van de hoogte, onderaan een lijn met kanji links en socials rechts */
+  .menu__inner {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--space-7) var(--space-6);
+    padding-top: calc(var(--header-height) + var(--space-6));
+  }
+  .menu__nav {
+    align-self: center;
+    margin: 0;
+  }
+  .menu__nav ul {
+    gap: 0;
+  }
+  .menu__link {
+    align-items: flex-start;
+    gap: var(--space-5);
+    padding-block: 0.04em;
+    /* ook begrensd door de hoogte: vier regels moeten op een laag laptopscherm passen */
+    font-size: min(clamp(4rem, 1.5rem + 6vw, 7.5rem), 10svh);
+    line-height: 1;
+  }
+  /* nummer bovenaan naast het woord, niet op de onderlijn */
+  .menu__num {
+    min-width: 2ch;
+    padding-top: 0.9em;
+    font-size: var(--text-xs);
+  }
+  .menu__foot {
+    align-items: flex-end;
+    margin: 0;
+    padding-top: var(--space-5);
+    border-top: var(--line-width) solid var(--color-line);
+  }
+  .menu__kanji {
+    line-height: 1;
+  }
+  .menu__socials {
+    display: flex;
+    gap: var(--space-6);
   }
 }

@@ -222,12 +222,6 @@ em.display-em {
   }
 }
 
-/* de slash vóór een kop, zoals in de referentie */
-.slash {
-  color: var(--color-text-dim);
-  font-weight: var(--weight-display);
-}
-
 /* Grotere tikvlakken voor kleine links, zonder de opmaak te veranderen:
    een onzichtbare laag rond de link vangt ook een duim die net naast tikt (doel ±44px hoog). */
 .footer__link,

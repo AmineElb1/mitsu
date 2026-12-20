@@ -1,0 +1,66 @@
+/* het overzicht als 3D-ring; balk, voet en kaartstijl komen uit ProjectsPage.css */
+.carousel3d {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  perspective: calc(var(--card-w, 300px) * 3.4);
+}
+.carousel3d.is-dragging {
+  cursor: grabbing;
+}
+.carousel3d__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.carousel3d__slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--card-w, 300px);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.carousel3d .showcase__card {
+  width: 100%;
+}
+/* alleen de voorste kaart toont naam en soort; bij de rest zou het rommelig worden */
+.carousel3d .showcase__meta {
+  transition: opacity var(--motion-base) var(--ease);
+}
+.carousel3d .showcase__card:not([aria-current]) .showcase__meta {
+  opacity: 0;
+}
+
+.showcase--3d .showcase__foot {
+  align-items: flex-end;
+}
+.carousel3d__now {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.carousel3d__current {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.carousel3d__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-display);
+}
+.carousel3d__current .showcase__count {
+  flex: none;
+  white-space: nowrap;
+}

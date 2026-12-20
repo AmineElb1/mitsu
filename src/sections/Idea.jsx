@@ -20,12 +20,16 @@ export default function Idea() {
        terwijl de sticky kaarten vastzaten, waardoor kaart 1 en 2 donker bleven tot een refresh. */
     const panels = q('.idea__panel');
     const shades = q('.idea__shade');
+    const last = [];
     const update = () => {
       const vh = window.innerHeight;
       // eerst alles lezen, dan alles schrijven: geen gedwongen herberekening van de layout
       const tops = cards.slice(1).map(card => card.getBoundingClientRect().top);
       tops.forEach((top, i) => {
-        const p = gsap.utils.clamp(0, 1, (vh * 0.85 - top) / (vh * 0.67));
+        const p = Math.round(gsap.utils.clamp(0, 1, (vh * 0.85 - top) / (vh * 0.67)) * 1000) / 1000;
+        // stilstaand niets schrijven: anders herberekent de browser elke frame de stijl voor niets
+        if (last[i] === p) return;
+        last[i] = p;
         gsap.set(panels[i], { scale: 1 - 0.08 * p });
         gsap.set(shades[i], { opacity: 0.62 * p });
       });

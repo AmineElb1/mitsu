@@ -1,0 +1,12 @@
+/* Shippori Mincho (OFL-1.1, licentie in src/assets/fonts) enkel voor 三つ · 光.
+   Het volledige pakket laadt ~145 font-face-regels en tot 230 bestanden; dit uittreksel met alleen
+   die tekens is ~1 kB. Nieuwe Japanse tekens nodig? Opnieuw maken met pyftsubset met --text="三つ光· ". */
+@font-face {
+  font-family: 'Shippori Mincho';
+  font-style: normal;
+  font-weight: 400;
+  /* klein genoeg om even te wachten: geen flits van een ander lettertype */
+  font-display: block;
+  src: url('../assets/fonts/shippori-mincho-mitsu.woff2') format('woff2');
+  unicode-range: U+4E09, U+3064, U+5149, U+00B7;
+}

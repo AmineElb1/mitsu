@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { brand, cta, nav } from '../content/site.js';
+import { brand, cta, footer } from '../content/site.js';
 import Logo from '../components/ui/Logo.jsx';
 import Button from '../components/ui/Button.jsx';
 import MenuIcon from '../components/ui/MenuIcon.jsx';
 import { gsap, duration, EASE } from '../lib/motion.js';
+import { useScroll } from '../lib/SmoothScroll.jsx';
 import { CustomEase } from 'gsap/CustomEase';
 import './Header.css';
 
-/* dezelfde penseelstreep als onder de tweede knop (viewBox 200 × 12) */
-const UNDER = 'M2 7C40 3 90 4 130 5C160 6 185 4 198 6L197 9C150 10 80 11 3 10Z';
-
-/* Breedte van de gebogen rand links van het menu, in px (zelfde als in Header.css) */
+/* Hoogte van de bolle onderrand van het menu, in px (zelfde als in Header.css) */
 const CURVE = 100;
+/* in het menu staat 'Plan een kennismaking' als vierde link, in plaats van een aparte knop */
+const menuLinks = footer.links.items;
 /* Traag vertrekken, snel door het midden, zacht landen: voelt als een doek dat dichtschuift */
 CustomEase.create('menu', 'M0,0 C0.76,0 0.24,1 1,1');
 
 export default function Header() {
+  const { lenis } = useScroll();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const barRef = useRef(null);
@@ -49,13 +50,13 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [open]);
 
-  /* Menu start buiten beeld rechts, met de bolle rand volledig uitgezet */
+  /* Menu start boven het scherm, met de bolle onderrand volledig uitgezet */
   useEffect(() => {
-    gsap.set(menuRef.current, { xPercent: 100, x: CURVE });
-    gsap.set(curveRef.current, { scaleX: 1 });
+    gsap.set(menuRef.current, { yPercent: -100, y: -CURVE });
+    gsap.set(curveRef.current, { scaleY: 1 });
   }, []);
 
-  /* Menu in- en uitschuiven. De bolle rand trekt zich recht door alleen te schalen (scaleX), geen padmorph. */
+  /* Menu zakt van boven over het scherm. De bolle rand trekt zich recht door alleen te schalen (scaleY), geen padmorph. */
   const firstRun = useRef(true);
   useEffect(() => {
     if (firstRun.current) {
@@ -69,11 +70,11 @@ export default function Header() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       gsap.set(menu, {
-        xPercent: 0,
-        x: 0,
+        yPercent: 0,
+        y: 0,
         visibility: open ? 'visible' : 'hidden'
       });
-      gsap.set(curve, { scaleX: 0 });
+      gsap.set(curve, { scaleY: 0 });
       gsap.set(items, { opacity: 1, y: 0 });
       return undefined;
     }
@@ -81,8 +82,8 @@ export default function Header() {
     const tl = gsap.timeline();
     if (open) {
       tl.set(menu, { visibility: 'visible' })
-        .to(menu, { xPercent: 0, x: 0, duration: 0.8, ease: 'menu' }, 0)
-        .to(curve, { scaleX: 0, duration: 1, ease: 'menu' }, 0)
+        .to(menu, { yPercent: 0, y: 0, duration: 0.8, ease: 'menu' }, 0)
+        .to(curve, { scaleY: 0, duration: 1, ease: 'menu' }, 0)
         .fromTo(
           items,
           { opacity: 0, y: 24 },
@@ -96,8 +97,8 @@ export default function Header() {
           0.35
         );
     } else {
-      tl.to(menu, { xPercent: 100, x: CURVE, duration: 0.8, ease: 'menu' }, 0)
-        .to(curve, { scaleX: 1, duration: 0.8, ease: 'menu' }, 0)
+      tl.to(menu, { yPercent: -100, y: -CURVE, duration: 0.8, ease: 'menu' }, 0)
+        .to(curve, { scaleY: 1, duration: 0.8, ease: 'menu' }, 0)
         .set(menu, { visibility: 'hidden' });
     }
     return () => tl.kill();
@@ -114,13 +115,16 @@ export default function Header() {
     };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('menu-open');
+    lenis()?.stop(); // ook het vloeiend scrollen stilzetten, anders scrolt het muiswiel de pagina eronder
     /* focus naar de eerste link, zodat toetsenbord en schermlezer meteen in het menu zitten */
     menuRef.current?.querySelector('a')?.focus({ preventScroll: true });
     return () => {
       document.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('menu-open');
+      lenis()?.start();
     };
-  }, [open]);
+  }, [open, lenis]);
+
 
   return (
     <header className={`header ${hidden ? 'is-hidden' : ''}`}>
@@ -128,27 +132,6 @@ export default function Header() {
         <a className="header__logo" href="#top" aria-label="Mitsu, naar de top">
           <Logo label="Mitsu" />
         </a>
-
-        <nav className="header__nav" aria-label="Hoofdnavigatie">
-          <ul>
-            {nav.map(item => (
-              <li key={item.href}>
-                <a className="header__link label" href={item.href}>
-                  {item.label}
-                  <svg
-                    className="header__under"
-                    viewBox="0 0 200 12"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d={UNDER} />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
 
         <div className="header__actions">
           <Button className="header__cta" variant="primary" href={cta.header.href} sheen>
@@ -177,13 +160,13 @@ export default function Header() {
           aria-hidden="true"
           focusable="false"
         >
-          <path d="M100 0 L100 100 Q-100 50 100 0" />
+          <path d="M0 0 L100 0 Q50 200 0 0" />
         </svg>
         {/* aparte scrollbox: overflow op .menu zelf zou de bolle rand wegknippen */}
         <div className="menu__inner" data-lenis-prevent>
-          <nav className="menu__nav" aria-label="Mobiele navigatie">
+          <nav className="menu__nav" aria-label="Menu">
             <ul>
-              {nav.map((item, i) => (
+              {menuLinks.map((item, i) => (
                 <li key={item.href} data-menu-item>
                   <a className="menu__link display" href={item.href} onClick={() => setOpen(false)}>
                     <span className="menu__num label">{String(i + 1).padStart(2, '0')}</span>
@@ -193,11 +176,6 @@ export default function Header() {
               ))}
             </ul>
           </nav>
-          <div className="menu__cta" data-menu-item>
-            <Button variant="primary" href={cta.header.href} onClick={() => setOpen(false)}>
-              {cta.header.label}
-            </Button>
-          </div>
           <div className="menu__foot" data-menu-item>
             <p className="menu__kanji jp" lang="ja" aria-hidden="true">
               {brand.kanji} · {brand.kanjiLight}
